@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8087:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      MongoDb__ConnectionString: mongodb://mongodb:27017
+      MongoDb__DatabaseName: magma3_assessment
+      MongoDb__ClientesCollectionName: clientes
+      Force1__BaseUrl: https://api.magma-3.com
+      Force1__Enterprise: ${FORCE1_ENTERPRISE:-}
+      Force1__Login: ${FORCE1_LOGIN:-}
+      Force1__Password: ${FORCE1_PASSWORD:-}
+      GoogleMaps__ApiKey: ${GOOGLE_MAPS_API_KEY:-}
+      DocuSign__BasePath: ${DOCUSIGN_BASE_PATH:-https://demo.docusign.net/restapi}
+      DocuSign__AccessToken: ${DOCUSIGN_ACCESS_TOKEN:-}
+      DocuSign__AccountId: ${DOCUSIGN_ACCOUNT_ID:-}
+      MicrosoftGraph__TenantId: ${GRAPH_TENANT_ID:-}
+      MicrosoftGraph__ClientId: ${GRAPH_CLIENT_ID:-}
+      MicrosoftGraph__ClientSecret: ${GRAPH_CLIENT_SECRET:-}
+      MicrosoftGraph__SenderUserId: ${GRAPH_SENDER_USER_ID:-}
+    depends_on:
+      - mongodb
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
